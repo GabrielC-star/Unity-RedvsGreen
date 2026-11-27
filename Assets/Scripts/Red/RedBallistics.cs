@@ -97,7 +97,7 @@ public static class RedBallistics
 		foreach (RaycastHit hit in hits)
 		{
 			Transform hitTransform = hit.collider.transform;
-			if (hitTransform.IsChildOf(shooter)) continue;
+			if (shooter && hitTransform.IsChildOf(shooter)) continue; // shooter peut être null (analyse d'une position vide)
 			if (target && hitTransform.IsChildOf(target)) continue;
 			if (hit.collider.CompareTag(ownTag)) continue; // les missiles traversent les alliés
 

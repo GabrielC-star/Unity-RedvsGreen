@@ -9,7 +9,7 @@ using UnityEngine;
 [Serializable]
 public class RedTuning
 {
-	public const int VERSION = 2;
+	public const int VERSION = 3;
 
 	[Header("Caractéristiques du jeu (Annexe A, ne pas modifier)")]
 	public float DroneSpeed = 10f;
@@ -31,18 +31,25 @@ public class RedTuning
 	public float MissileMaxSpeed = 20f;
 	public float MissileLifeDuration = 3f;
 
-	[Header("Choix des cibles des drones")]
-	[Tooltip("Valeur de base d'un drone vert")]
-	public float DroneTargetWeight = 1f;
-	[Tooltip("Valeur de base d'une tourelle verte (visée dès le début de la bataille)")]
-	public float TurretTargetWeight = 2f;
-	[Tooltip("Pénalité par mètre de distance (attaque de proximité)")]
+	[Header("Drones : assaut des tourelles (priorité)")]
+	[Tooltip("Rayons des positions de tir autour d'une tourelle (sous son rayon minimal de 5 m : elle ne peut pas tirer dessus)")]
+	public float[] TurretSlotRadii = { 3f, 4.2f };
+	[Tooltip("Nombre de positions testées par rayon")]
+	public int TurretSlotAngles = 12;
+	[Tooltip("Dénivelé maximal entre une position de tir et la tourelle (même niveau de terrasse)")]
+	public float MaxSlotHeightDifference = 1f;
+	[Tooltip("Distance minimale entre deux positions de tir (une position est « libre » si aucun autre drone ne l'occupe)")]
+	public float SlotSpacing = 1.5f;
+	[Tooltip("Facteur appliqué au temps de trajet vers la tourelle actuelle (fidélité : < 1 évite de changer sans arrêt)")]
+	public float CurrentTurretTravelFactor = 0.8f;
+	[Tooltip("Tourelles laissées aux mortiers, en plus de celles détectées inaccessibles (noms séparés par des virgules)")]
+	public string MortarOnlyTurretNames = "TurretGreen (6)";
+	[Tooltip("Période de réévaluation de la cible de chaque drone (s)")]
+	public float RetargetPeriod = 0.5f;
+
+	[Header("Drones : chasse aux drones verts (quand aucune tourelle n'est accessible)")]
+	[Tooltip("Pénalité par mètre de distance")]
 	public float DistancePenalty = 0.15f;
-	[Tooltip("Pénalité par mètre de distance pendant l'assaut final de l'artillerie")]
-	public float AssaultDistancePenalty = 0.025f;
-	[Tooltip("Bonus d'auto-défense pour un drone vert proche")]
-	public float SelfDefenseBonus = 0.8f;
-	public float SelfDefenseRange = 8f;
 	[Tooltip("Bonus maximal pour une cible blessée (proportionnel aux PV perdus)")]
 	public float WoundedBonus = 0.3f;
 	[Tooltip("Bonus quand un allié vise déjà la cible (tir concentré)")]
@@ -50,30 +57,28 @@ public class RedTuning
 	[Tooltip("Pénalité par tireur au-delà du maximum utile")]
 	public float OverFocusPenalty = 0.4f;
 	public int MaxShootersOnDrone = 3;
-	public int MaxShootersOnTurret = 5;
-	[Tooltip("Bonus de fidélité à la cible actuelle (évite les changements incessants)")]
+	[Tooltip("Bonus de fidélité à la cible actuelle")]
 	public float StickBonus = 0.25f;
-	[Tooltip("Période de réévaluation de la cible de chaque drone (s)")]
-	public float RetargetPeriod = 0.5f;
-	[Tooltip("Quand il reste au plus ce nombre de drones verts, toute l'armée se concentre sur une même tourelle")]
-	public int FocusTurretWhenEnemyDronesAtMost = 2;
-	[Tooltip("Phase d'assaut final quand il reste au plus ce nombre de drones verts")]
-	public int AssaultWhenEnemyDronesAtMost = 0;
-
-	[Header("Positions de tir des drones")]
 	[Tooltip("Distance de tir préférée contre un drone")]
 	public float PreferredFiringDistance = 9f;
 	[Tooltip("En deçà de cette distance, avec une ligne de tir dégagée, le drone ne bouge pas pour tirer")]
 	public float EngageRange = 14f;
-	[Tooltip("Distance au pied de la tourelle visée (sous son rayon minimal de 5 m)")]
-	public float ContactAssaultDistance = 3.5f;
-	[Tooltip("Coût par mètre de dénivelé entre la position et la cible")]
-	public float HeightCostPerMeter = 10f;
 	public float NoLineOfFireCost = 4f;
 	public float GrenadeZoneCost = 8f;
 	public float CrowdingCost = 2f;
 	public int FiringPositionCandidates = 12;
 	public float MoveToFiringPositionTimeout = 10f;
+
+	[Header("Mortiers")]
+	[Tooltip("Distance maximale entre deux tourelles vertes pour qu'une grenade tombée au milieu les touche toutes les deux")]
+	public float OpeningPairMaxDistance = 9f;
+	[Tooltip("Chance qu'une grenade touche un drone immobile (il repart souvent avant l'impact)")]
+	public float GrenadeHitChanceStaticDrone = 0.25f;
+	[Tooltip("Chance qu'une grenade touche un drone en mouvement")]
+	public float GrenadeHitChanceMovingDrone = 0.05f;
+	public float StaticSpeedThreshold = 0.5f;
+	[Tooltip("Horizon maximal d'extrapolation de la position d'un drone pour la visée des mortiers (s)")]
+	public float TurretDronePredictionHorizon = 1f;
 
 	[Header("Tir des drones")]
 	[Tooltip("Portée maximale de tir contre un drone")]
@@ -100,13 +105,4 @@ public class RedTuning
 	public float MissileDodgeHorizon = 1.2f;
 	public float MissileSidestepDistance = 3.5f;
 	public float EvadeReplanPeriod = 0.25f;
-
-	[Header("Artillerie rouge")]
-	[Tooltip("Chance qu'une grenade touche un drone immobile (il repart souvent avant l'impact)")]
-	public float GrenadeHitChanceStaticDrone = 0.25f;
-	[Tooltip("Chance qu'une grenade touche un drone en mouvement")]
-	public float GrenadeHitChanceMovingDrone = 0.05f;
-	public float StaticSpeedThreshold = 0.5f;
-	[Tooltip("Horizon maximal d'extrapolation de la position d'un drone pour la visée de l'artillerie (s)")]
-	public float TurretDronePredictionHorizon = 1f;
 }
