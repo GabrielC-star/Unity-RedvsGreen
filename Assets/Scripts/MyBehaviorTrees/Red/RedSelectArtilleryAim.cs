@@ -3,9 +3,9 @@ using BehaviorDesigner.Runtime;
 using BehaviorDesigner.Runtime.Tasks;
 
 [TaskCategory("RedTasks")]
-[TaskDescription("Demande au chef d'état-major le meilleur point d'impact (IA utilitaire : dégâts attendus, contre-batterie prioritaire, " +
-                 "anti-overkill) dans le rayon d'action 5-50 m.")]
-public class RedTurretSelectFireSolution : Action
+[TaskDescription("Demande au chef d'état-major un point d'impact, pas seulement un ennemi : ouverture sur une paire de tourelles, " +
+                 "puis tourelle inaccessible aux drones, autres tourelles à portée, et drones verts en dernier recours.")]
+public class RedSelectArtilleryAim : Action
 {
 	public SharedTransform target;
 	public SharedVector3 aimPoint;

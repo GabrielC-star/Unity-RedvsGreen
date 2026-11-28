@@ -29,16 +29,8 @@ public class RedGrenadeInfo
 	public float TimeToImpact => ImpactTime - Time.time;
 }
 
-/// <summary>Missile ennemi en vol.</summary>
-public struct RedMissileInfo
-{
-	public Vector3 Position;
-	public Vector3 Direction;
-	public float Speed;
-}
-
 /// <summary>
-/// Perception du champ de bataille : unités, vies, vitesses, projectiles en vol.
+/// Perception du champ de bataille : unités, vies, vitesses, grenades ennemies en vol.
 /// Le chef d'état-major « voit tout » (sujet) mais ne lit jamais les intentions ennemies
 /// (pas de lecture des cibles ou destinations des unités vertes) : uniquement des positions et vitesses.
 /// </summary>
@@ -52,7 +44,6 @@ public class RedPerception
 	public readonly List<RedUnitInfo> AllyDrones = new List<RedUnitInfo>();
 	public readonly List<RedUnitInfo> AllyTurrets = new List<RedUnitInfo>();
 	public readonly List<RedGrenadeInfo> EnemyGrenades = new List<RedGrenadeInfo>();
-	public readonly List<RedMissileInfo> EnemyMissiles = new List<RedMissileInfo>();
 
 	readonly Dictionary<Transform, RedUnitInfo> m_UnitsByTransform = new Dictionary<Transform, RedUnitInfo>();
 	readonly Dictionary<Rocket, RedGrenadeInfo> m_GrenadesByRocket = new Dictionary<Rocket, RedGrenadeInfo>();
@@ -79,7 +70,6 @@ public class RedPerception
 	{
 		RefreshUnits();
 		RefreshGrenades();
-		RefreshMissiles();
 	}
 
 	void RefreshUnits()
@@ -144,21 +134,6 @@ public class RedPerception
 			else if (pair.Value.HasPrediction) EnemyGrenades.Add(pair.Value);
 		}
 		foreach (var r in toRemove) m_GrenadesByRocket.Remove(r);
-	}
-
-	void RefreshMissiles()
-	{
-		EnemyMissiles.Clear();
-		foreach (Missile missile in Object.FindObjectsByType<Missile>(FindObjectsSortMode.None))
-		{
-			if (missile.CompareTag(m_OwnTag)) continue;
-			EnemyMissiles.Add(new RedMissileInfo
-			{
-				Position = missile.transform.position,
-				Direction = Vector3.ProjectOnPlane(missile.transform.forward, Vector3.up).normalized,
-				Speed = m_Tuning.MissileMaxSpeed, // hypothèse prudente : vitesse maximale
-			});
-		}
 	}
 
 	/// <summary>Vrai si <paramref name="point"/> sera dans le rayon d'une grenade ennemie en vol (avec marge).</summary>

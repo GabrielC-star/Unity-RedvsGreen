@@ -3,8 +3,9 @@ using BehaviorDesigner.Runtime;
 using BehaviorDesigner.Runtime.Tasks;
 
 [TaskCategory("RedTasks")]
-[TaskDescription("Demande au chef d'état-major la cible attribuée à ce drone (tir concentré, anti-overkill, attaque de proximité).")]
-public class RedDroneRequestTarget : Action
+[TaskDescription("Demande une cible au chef d'état-major. Phase tourelles : une tourelle accessible (temps de trajet, PV encore " +
+                 "utiles, alliés déjà présents). Sinon, phase drones : un drone vert. Échec s'il n'y a aucune cible.")]
+public class SelectBestEnemyRed : Action
 {
 	public SharedTransform target;
 	IArmyElement m_Element;
