@@ -27,6 +27,9 @@ public partial class ArmyManagerRed : ArmyManager
 	public RedTuning Tuning => m_Tuning;
 	public RedPerception Perception { get; private set; }
 
+	/// <summary>Vrai une fois les unités enregistrées et le terrain analysé (le Golem attend ce signal).</summary>
+	public bool IsReady { get; private set; }
+
 	/// <summary>Couches qui bloquent un missile (le terrain est traité à part : le missile suit le relief).</summary>
 	int m_ObstacleMask;
 
@@ -96,6 +99,7 @@ public partial class ArmyManagerRed : ArmyManager
 		yield return base.Start();
 		Perception.Refresh();
 		AnalyseBattlefield();
+		IsReady = true;
 		Debug.Log($"[RED] réglages v{RedTuning.VERSION} : tourelles d'abord = {m_Tuning.DestroyTurretsFirst}, " +
 		          $"{m_Tuning.PreferredMaxAttackers} attaquants préférés par tourelle");
 		m_Series.OnBattleStart(this);

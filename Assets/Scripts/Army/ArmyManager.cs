@@ -33,7 +33,12 @@ public abstract class ArmyManager : MonoBehaviour
 
     public GameObject GetRandomEnemy<T>(Vector3 centerPos, float minRadius, float maxRadius) where T : ArmyElement
     {
-        var enemies = GetAllEnemiesOfType<T>(true).Where(
+        var candidates = GetAllEnemiesOfType<T>(false).Cast<ArmyElement>().ToList();
+        // The existing mobile-target branch also accepts the new ground unit.
+        // Golems remain a distinct type; no green behavior tree needs to change.
+        if (typeof(T) == typeof(Drone)) candidates.AddRange(GetAllEnemiesOfType<Golem>(false));
+        candidates.Sort((left, right) => Random.value.CompareTo(.5f));
+        var enemies = candidates.Where(
             item=>  Vector3.Distance(centerPos,item.transform.position)>minRadius
                     && Vector3.Distance(centerPos, item.transform.position) < maxRadius);
 
@@ -56,6 +61,8 @@ public abstract class ArmyManager : MonoBehaviour
         foreach (var item in allArmiesElements)
         {
             IArmyElement armyElement = item.GetComponent<IArmyElement>();
+            // Tagged prototypes and projectiles are not necessarily army units.
+            if (armyElement == null) continue;
             armyElement.ArmyManager = this;
             m_ArmyElements.Add(armyElement);
         }

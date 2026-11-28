@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b23f08d2ae4cba14087c1ed36193d82b, type: 3}
+  m_Name: GolemRedBehavior
+  m_EditorClassIdentifier:
+  mBehaviorSource:
+    behaviorName: GolemRedBehavior
+    behaviorDescription:
+    mTaskData:
+      types: []
+      parentIndex:
+      startIndex:
+      variableStartIndex:
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(300,30)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(0,100)"},"ID":1,"Name":"Répéter","Instant":true,"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(0,100)"},"ID":2,"Name":"Frapper ou se repositionner","Instant":true,"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-260,120)"},"ID":3,"Name":"Frapper une occasion proche","Instant":true,"Children":[{"Type":"GolemCanShockwave","NodeData":{"Offset":"(-110,130)"},"ID":4,"Name":"Onde prête et ennemi à portée","Instant":true},{"Type":"GolemShockwaveAttack","NodeData":{"Offset":"(110,130)"},"ID":5,"Name":"Lever les bras et frapper","Instant":true}],"AbortTypeabortType":"LowerPriority"},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(100,120)"},"ID":6,"Name":"Chercher un groupe rentable","Instant":true,"Children":[{"Type":"GolemSelectCluster","NodeData":{"Offset":"(-180,130)"},"ID":7,"Name":"Choisir taille et temps de trajet","Instant":true},{"Type":"GolemApproachCluster","NodeData":{"Offset":"(0,130)"},"ID":8,"Name":"Approcher même en recharge","Instant":true},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(180,130)"},"ID":9,"Name":"Observer avant de repartir","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":0.25}}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(440,120)"},"ID":10,"Name":"Aucun groupe : réessayer","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":0.25}}]}]},"Variables":[]}'
+      fieldSerializationData:
+        typeName: []
+        fieldNameHash:
+        startIndex:
+        dataPosition:
+        unityObjects: []
+        byteData:
+        byteDataArray:
+      Version: 1.7.12
