@@ -39,3 +39,6 @@ crashlytics-build.properties
 *.unitypackage
 .DS_Store
 Thumbs.db
+
+# Fichiers temporaires de Microsoft Office (document ouvert)
+~$*
