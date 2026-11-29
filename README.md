@@ -33,7 +33,15 @@ Pour enchaîner automatiquement plusieurs batailles, cocher **Série de bataille
 | `Assets/Scripts/MyBehaviorTrees/Red` | Tâches Behavior Designer des drones et mortiers rouges |
 | `Assets/Scripts/Golem` | Le Golem : déplacement, onde de choc, animation |
 
-Le détail de la stratégie et des arbres de comportement est dans [ReleaseNotes.docx](ReleaseNotes.docx).
+## Documents du rendu
+
+Le dossier [Documents/](Documents/) contient :
+
+- [ReleaseNotes.docx](Documents/ReleaseNotes.docx) : stratégie, fonctionnalités, arbres de comportement, scripts C#, limitations, résultats et répartition du travail ;
+- [resultats_20_batailles.csv](Documents/resultats_20_batailles.csv) : résultats des 20 batailles contre l'IA verte, au format de l'Annexe B ;
+- [video_epique_combat.mp4](Documents/video_epique_combat.mp4) : la vidéo d'un combat.
+
+**Résultats : 19 victoires sur 20 batailles**, en 43 s en moyenne.
 
 ## Équipe
 
